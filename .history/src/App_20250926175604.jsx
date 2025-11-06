@@ -1,0 +1,107 @@
+import Book from "./Book.jsx";
+import books from "../data/books.json";
+
+function App() {
+	// Open modal
+	function handleAddClick() {
+		const dialog = document.querySelector("#add-dialog");
+		dialog.showModal();
+	}
+
+	// Close modal
+	function handleCloseDialog() {
+		document.querySelector("#add-dialog").close();
+	}
+
+	return (
+		<div className='app'>
+			<header className='app-header'>
+				<h1>Rosie's Book Catalog</h1>
+			</header>
+
+			<main className='content'>
+				<button
+					className='card add-button'
+					onClick={handleAddClick}
+				>
+					+ Add
+				</button>
+
+				<div className='books-grid'>
+					{books.length > 0 ? (
+						books.map((book) => (
+							<Book
+								key={
+									book.isbn13
+								}
+								title={
+									book.title
+								}
+								price={
+									book.price
+								}
+								image={
+									book.image
+								}
+								link={book.url}
+							/>
+						))
+					) : (
+						<p>Loading books...</p>
+					)}
+				</div>
+
+				{/* Modal dialog */}
+				<dialog id='add-dialog'>
+					<h2>Add New Book</h2>
+					<form onSubmit={handleCloseDialog}>
+						<input
+							name='Title'
+							placeholder='Title'
+						/>
+						<input
+							name='Author'
+							placeholder='Author'
+						/>
+						<input
+							name='Publisher'
+							placeholder='Publisher'
+						/>
+						<input
+							name='Publication Year'
+							type='date'
+							placeholder='Publication Year'
+						/>
+						<input
+							name='Language'
+							placeholder='Language'
+						/>
+						<input
+							name='Pages'
+							type='number'
+							placeholder='Pages'
+						/>
+						<div className='modal-buttons'>
+							<button type='submit'>
+								Save
+							</button>
+							<button
+								type='button'
+								onClick={
+									handleCloseDialog
+								}
+							>
+								Cancel
+							</button>
+						</div>
+					</form>
+				</dialog>
+			</main>
+
+			<footer className='app-footer'>
+				<p>©Rosie Lee, 2025</p>
+			</footer>
+		</div>
+	);
+}
+export default App;

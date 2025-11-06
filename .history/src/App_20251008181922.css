@@ -1,0 +1,23 @@
+.update-button {
+	background-color: var(--primary-color);
+	color: #333;
+	border: none;
+	padding: 0.5rem 1rem;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.delete-button {
+	background-color: var(--accent-color);
+	color: white;
+	border: none;
+	padding: 0.5rem 1rem;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.delete-button:hover {
+	background-color: #d32f2f;
+}

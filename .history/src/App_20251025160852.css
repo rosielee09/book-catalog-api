@@ -1,0 +1,77 @@
+:root {
+	--card-width: 400px;
+	--primary-color: #4a90e2;
+	--secondary-color: #f5f7fa;
+	--accent-color: #ff6b6b;
+	--text-color: #333;
+}
+.left-column {
+	display: flex;
+	flex-direction: column;
+}
+.add-button {
+	border-radius: 16px;
+}
+
+/* ---- Action Buttons (Edit/Delete) ---- */
+.action-buttons {
+	width: var(--card-width);
+	display: flex;
+	gap: 0.5rem;
+	margin-top: 0.5rem;
+}
+
+.action-buttons button {
+	flex: 1;
+	padding: 0.5rem 1rem;
+	border-radius: 8px;
+	border: none;
+	cursor: pointer;
+	font-weight: bold;
+}
+
+.edit-button {
+	background-color: var(--primary-color);
+	color: var(--secondary-color);
+}
+
+.edit-button:hover {
+	background-color: #357abd;
+}
+
+.delete-button {
+	background-color: var(--accent-color);
+	color: var(--secondary-color);
+}
+
+.delete-button:hover {
+	background-color: #d32f2f;
+}
+
+/* Filter box */
+.filter-box {
+	width: var(--card-width);
+	display: flex;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.filter-select {
+	padding: 0.5rem;
+	border-radius: 8px;
+	border: 1px solid #ccc;
+	background-color: var(--secondary-color);
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.filter-select:hover {
+	border-color: var(--primary-color);
+}
+
+.filter-box input {
+	flex: 1;
+	padding: 0.5rem;
+	border-radius: 8px;
+	border: 1px solid #ccc;
+}

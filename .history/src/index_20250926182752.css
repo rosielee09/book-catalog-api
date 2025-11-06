@@ -1,0 +1,178 @@
+html,
+body,
+#root {
+	height: 100%;
+	margin: 0;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+:root {
+	--card-width: 400px;
+	--card-height: 450px;
+	--primary-color: #4a90e2;
+	--secondary-color: #f5f7fa;
+	--accent-color: #ff6b6b;
+	--text-color: #333;
+}
+
+body {
+	margin: 0;
+	font-family: "Segoe UI", Roboto, Arial, sans-serif;
+	background-color: var(--secondary-color);
+	color: var(--text-color);
+}
+
+.app {
+	min-height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Header */
+.app-header {
+	padding: 2rem;
+	text-align: center;
+	background-color: var(--primary-color);
+}
+
+.app-header h1 {
+	font-weight: 700;
+	color: var(--secondary-color);
+}
+
+/* Main content grid: Add button + books */
+.content {
+	display: grid;
+	grid-template-columns: 1fr 3fr; /* Add button column + books column */
+	gap: 2rem;
+	margin: 3rem 2rem;
+	align-items: start;
+}
+
+/* Books container grid */
+.books-grid {
+	display: grid;
+	grid-template-columns: repeat(
+		auto-fill,
+		minmax(var(--card-width), 1fr)
+	);
+	gap: 2rem;
+}
+
+.card {
+	width: var(--card-width);
+	height: var(--card-height);
+	border-radius: 12px;
+	background-color: #fff;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start; /* align content at top */
+	align-items: center; /* center image/text horizontally */
+	padding: 1rem;
+}
+
+/* Book Card */
+.book-card {
+	position: relative;
+	justify-content: center;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.book-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.book-image {
+	max-width: 180px;
+	max-height: 200px;
+	object-fit: cover;
+	border-radius: 6px;
+	align-self: center;
+}
+
+.book-title {
+	font-size: 1.3rem;
+	margin: 10px 0 5px;
+	padding-left: 1rem;
+	color: var(--primary-color);
+	border-top: 1px solid #ccc;
+	padding-top: 1rem;
+}
+
+.book-price {
+	font-size: 1.3rem;
+	font-weight: bold;
+	color: #666;
+	padding-left: 1rem;
+}
+
+.book-link {
+	margin-top: auto;
+	color: var(--accent-color);
+	text-decoration: none;
+	font-weight: bold;
+	font-size: 1.2rem;
+	padding-bottom: 1rem;
+	align-self: center;
+}
+
+.book-link:hover {
+	text-decoration: underline;
+}
+
+/* Add Button */
+.add-button {
+	height: var(--card-height);
+	width: var(--card-width);
+	border: 2px dashed var(--primary-color);
+	font-size: 2rem;
+	font-weight: bold;
+	color: var(--primary-color);
+	background-color: #fff;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.add-button:hover {
+	background-color: var(--primary-color);
+	color: #fff;
+}
+
+.app-footer {
+	margin-top: auto;
+	font-size: 1rem;
+	color: #686767;
+	text-align: center;
+	padding: 10px;
+	background: white;
+}
+
+.remove-btn {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	background-color: transparent;
+	color: #333;
+	border: none;
+	font-size: 24px;
+	padding: 4px 6px;
+	margin-top: 5px;
+	cursor: pointer;
+}
+
+.remove-btn:hover {
+	color: #ff6b6b;
+}
+
+/* Toggle book-highlights */
+.book-card.selected {
+	border: 3px solid #007bff;
+	background-color: #e7f1ff;
+}

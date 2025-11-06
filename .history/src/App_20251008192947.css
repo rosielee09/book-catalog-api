@@ -1,0 +1,45 @@
+:root {
+	--card-width: 400px;
+	--primary-color: #4a90e2;
+	--secondary-color: #f5f7fa;
+	--accent-color: #ff6b6b;
+	--text-color: #333;
+}
+.left-column {
+	display: flex;
+	flex-direction: column;
+}
+.action-buttons {
+	width: var(--card-width);
+	border-radius: 12px;
+	margin-top: 1.3em;
+	display: flex;
+	flex-direction: column;
+	padding: 2rem;
+	gap: 1rem;
+}
+
+.update-button {
+	width: var(--card-width);
+	background-color: var(--primary-color);
+	color: var(--text-color);
+	border: none;
+	padding: 0.5rem 1rem;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.delete-button {
+	background-color: var(--accent-color);
+	color: var(--secondary-color);
+	border: none;
+	padding: 0.5rem 1rem;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.delete-button:hover {
+	background-color: #d32f2f;
+}
