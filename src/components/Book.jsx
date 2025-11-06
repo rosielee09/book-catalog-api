@@ -8,10 +8,16 @@ export default function Book({
 	link,
 	selected,
 	onSelect,
+	onViewDetails,
 	loan,
 }) {
 	const handleClick = () => {
 		onSelect(id);
+	};
+
+	const handleViewDetailsClick = (e) => {
+		e.stopPropagation();
+		onViewDetails(id);
 	};
 
 	return (
@@ -25,7 +31,7 @@ export default function Book({
 			<img
 				src={
 					image ||
-					"https://via.placeholder.com/150x200?text=Book"
+					"https://placehold.co/150x200?text=Book"
 				}
 				alt={title}
 				className='book-image'
@@ -43,6 +49,13 @@ export default function Book({
 						Language: {language}
 					</p>
 				)}
+
+				<button
+					className='details-button'
+					onClick={handleViewDetailsClick}
+				>
+					View Details
+				</button>
 			</div>
 		</div>
 	);

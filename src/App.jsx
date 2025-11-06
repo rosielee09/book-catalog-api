@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { nanoid } from "nanoid";
 import Book from "./components/Book";
 import LoanManager from "./components/LoanManager";
+import BookDetails from "./components/BookDetails";
 import "./App.css";
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
 	const [filterType, setFilterType] = useState("all");
 	const [isDialogOpen, setIsDialogOpen] = useState(false);
 	const [showLoans, setShowLoans] = useState(false);
+	const [viewingBookId, setViewingBookId] = useState(null);
 
 	useEffect(() => {
 		localStorage.setItem(
@@ -61,6 +63,12 @@ export default function App() {
 			alert("Please select a book to edit.");
 			return;
 		}
+
+		if (selectedBook.loan) {
+			alert("Cannot edit a book that is currently on loan.");
+			return;
+		}
+
 		setFormData({ ...selectedBook });
 		setIsDialogOpen(true);
 	};
@@ -71,6 +79,14 @@ export default function App() {
 			alert("Please select a book to delete.");
 			return;
 		}
+
+		if (selectedBook.loan) {
+			alert(
+				"Cannot delete a book that is currently on loan."
+			);
+			return;
+		}
+
 		setBooks((prev) =>
 			prev.filter((b) => b.id !== selectedBook.id)
 		);
@@ -94,7 +110,8 @@ export default function App() {
 								image:
 									formData.link ||
 									b.image ||
-									"https://via.placeholder.com/150x200?text=Book",
+									// --- UPDATED PLACEHOLDER ---
+									"https://placehold.co/150x200?text=Book",
 						  }
 						: b
 				)
@@ -106,7 +123,8 @@ export default function App() {
 				selected: false,
 				image:
 					formData.link ||
-					"https://via.placeholder.com/150x200?text=Book",
+					// --- UPDATED PLACEHOLDER ---
+					"https://placehold.co/150x200?text=Book",
 			};
 			setBooks((prev) => [...prev, newBook]);
 		}
@@ -172,6 +190,12 @@ export default function App() {
 		);
 	});
 
+	const bookToView = viewingBookId
+		? books.find((b) => b.id === viewingBookId)
+		: null;
+
+	const selectedBook = books.find((b) => b.selected);
+
 	return (
 		<div className='app'>
 			<header className='app-header'>
@@ -186,6 +210,13 @@ export default function App() {
 						onReturn={handleReturnLoan}
 						onBack={() =>
 							setShowLoans(false)
+						}
+					/>
+				) : bookToView ? (
+					<BookDetails
+						book={bookToView}
+						onClose={() =>
+							setViewingBookId(null)
 						}
 					/>
 				) : (
@@ -266,6 +297,10 @@ export default function App() {
 									onClick={
 										handleEditBook
 									}
+									disabled={
+										!selectedBook ||
+										!!selectedBook.loan
+									}
 								>
 									Edit
 								</button>
@@ -273,6 +308,10 @@ export default function App() {
 									className='delete-button'
 									onClick={
 										handleDeleteBook
+									}
+									disabled={
+										!selectedBook ||
+										!!selectedBook.loan
 									}
 								>
 									Delete
@@ -297,6 +336,11 @@ export default function App() {
 											}
 											onSelect={
 												handleSelectBook
+											}
+											onViewDetails={() =>
+												setViewingBookId(
+													book.id
+												)
 											}
 										/>
 									)

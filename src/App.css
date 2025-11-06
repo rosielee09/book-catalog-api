@@ -7,7 +7,7 @@
 }
 .left-column {
 	display: flex;
-	flex-direction: filter-boxcolumn;
+	flex-direction: column; /* <-- FIXED (was 'filter-boxcolumn') */
 }
 .add-button {
 	border-radius: 16px;
@@ -42,7 +42,7 @@
 
 .action-buttons .delete-button {
 	background-color: var(--accent-color);
-	color: var(--secondary-color) t;
+	color: var(--secondary-color); /* <-- FIXED (removed stray 't') */
 }
 
 .action-buttons .delete-button:hover {
@@ -101,13 +101,6 @@
 	margin: 0.5rem 0;
 }
 
-.loan-label {
-	color: var(--text-color);
-	font-weight: 600;
-	display: inline-block;
-	width: 100px;
-}
-
 .loan-card {
 	background: linear-gradient(180deg, #ffffff, #f7fbff);
 	border: 1px solid rgba(74, 144, 226, 0.12);
@@ -116,9 +109,12 @@
 	box-shadow: 0 1px 3px rgba(20, 30, 60, 0.04);
 }
 
+/* Combined .loan-label styles from your two definitions */
 .loan-label {
-	font-weight: 600;
 	color: var(--text-color);
+	font-weight: 600;
+	display: inline-block;
+	width: 100px;
 	margin-right: 0.25rem;
 }
 
@@ -166,6 +162,8 @@
 	cursor: pointer;
 	font-weight: bold;
 	transition: background-color 0.2s;
+	align-self: flex-start; /* Keep it from stretching */
+	margin-bottom: 1rem; /* Add some space */
 }
 .back-button:hover {
 	background-color: #bbb;
@@ -214,4 +212,149 @@ dialog {
 /* Add position relative to the book card to position the loan tag */
 .book-card {
 	position: relative;
+}
+
+/* ================================== */
+/* === NEW STYLES FOR BOOK DETAILS === */
+/* ================================== */
+
+/* --- Button on the main Book card --- */
+.details-button {
+	background-color: var(--primary-color);
+	color: white;
+	border: none;
+	border-radius: 8px;
+	padding: 0.5rem 1rem;
+	cursor: pointer;
+	margin-top: 0.5rem;
+	width: 100%;
+	transition: background-color 0.2s;
+	font-weight: bold;
+}
+
+.details-button:hover {
+	background-color: #357abd;
+}
+
+/* --- Main Details View Container --- */
+.book-details-view {
+	display: flex;
+	flex-direction: column;
+	max-width: 900px;
+	margin: 0 auto; /* Center the view */
+	padding: 1rem;
+	gap: 1.5rem;
+}
+
+/* --- Main content (image + info) --- */
+.book-details-content {
+	display: flex;
+	gap: 2rem;
+}
+
+.book-details-image {
+	width: 300px;
+	height: auto;
+	object-fit: cover;
+	border-radius: 10px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.book-details-info {
+	flex: 1; /* Takes up remaining space */
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.book-details-info h2 {
+	margin-top: 0;
+	color: var(--text-color);
+}
+
+.book-details-info p {
+	margin: 0;
+	font-size: 1.1rem;
+	line-height: 1.5;
+}
+
+.book-details-info strong {
+	color: #000;
+}
+
+/* --- Similar Books Section --- */
+.similar-books-section {
+	width: 100%;
+	margin-top: 1rem;
+}
+
+.similar-books-section h3 {
+	border-bottom: 2px solid var(--primary-color);
+	padding-bottom: 0.5rem;
+	color: var(--text-color);
+}
+
+.similar-books-grid {
+	display: grid;
+	/* Creates a responsive grid of small cards */
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+.similar-book-card {
+	background: var(--secondary-color);
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 0.5rem;
+	text-align: center;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+	transition: transform 0.2s;
+}
+
+.similar-book-card:hover {
+	transform: translateY(-3px);
+}
+
+.similar-book-card img {
+	width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+
+.similar-book-card p {
+	font-size: 0.8rem;
+	margin: 0.5rem 0 0;
+	color: var(--text-color);
+	line-height: 1.2;
+}
+
+/* Styles for disabled Edit/Delete buttons */
+.action-buttons button:disabled {
+	background-color: #ccc;
+	color: #888;
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+/* This is a good addition for all disabled buttons */
+button:disabled {
+	cursor: not-allowed;
+}
+
+/* --- Responsive layout for Details View --- */
+@media (max-width: 768px) {
+	.book-details-content {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.book-details-image {
+		width: 100%;
+		max-width: 300px;
+	}
+
+	.book-details-info {
+		text-align: center;
+	}
 }
